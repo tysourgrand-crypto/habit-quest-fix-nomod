@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Habit Quest — офлайн трекер привычек</title>
+  <meta name="description" content="Офлайн Habit Tracker + геймификация. Данные хранятся в localStorage с резервной копией и экспортом." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">HQ</div>
+        <div class="brandtext">
+          <div class="title">Habit Quest</div>
+          <div class="subtitle">Офлайн · localStorage · без сервера</div>
+        </div>
+      </div>
+
+      <nav class="tabs" aria-label="Навигация">
+        <button class="tab is-active" data-route="dashboard">Дашборд</button>
+        <button class="tab" data-route="habits">Привычки</button>
+        <button class="tab" data-route="themes">Темы</button>
+        <button class="tab" data-route="settings">Настройки</button>
+      </nav>
+    </header>
+
+    <main class="main" id="main" role="main">
+      <!-- views injected -->
+    </main>
+
+    <footer class="footer">
+      <div class="foot-left">
+        <span class="pill" id="pill-storage">Storage: —</span>
+        <span class="pill" id="pill-streak">Streak: —</span>
+        <span class="pill" id="pill-level">Level: —</span>
+      </div>
+      <div class="foot-right">
+        <button class="btn btn-ghost" id="btn-export">Экспорт</button>
+        <button class="btn btn-ghost" id="btn-import">Импорт</button>
+        <input type="file" id="import-file" accept="application/json" hidden />
+      </div>
+    </footer>
+  </div>
+
+  <dialog class="dialog" id="dlg-habit">
+    <form method="dialog" class="dialog-card" id="habit-form">
+      <div class="dialog-head">
+        <div class="dialog-title" id="dlg-habit-title">Новая привычка</div>
+        <button class="iconbtn" value="cancel" aria-label="Закрыть">✕</button>
+      </div>
+
+      <div class="grid2">
+        <label class="field">
+          <span>Категория</span>
+          <select name="category" required>
+            <option value="food">Питание</option>
+            <option value="sport">Спорт</option>
+            <option value="relations">Отношения</option>
+            <option value="work">Работа</option>
+            <option value="care">Уход за собой</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Сложность (1–5)</span>
+          <input name="difficulty" type="number" min="1" max="5" step="1" value="3" required />
+        </label>
+      </div>
+
+      <label class="field">
+        <span>Название</span>
+        <input name="title" maxlength="60" placeholder="Напр. 'Завтрак без сахара'" required />
+      </label>
+
+      <label class="field">
+        <span>Описание (опционально)</span>
+        <textarea name="description" maxlength="200" placeholder="Коротко: что именно делаем и зачем"></textarea>
+      </label>
+
+      <label class="field">
+        <span>Милestones (дни выполнения) — через запятую</span>
+        <input name="milestones" placeholder="7, 14, 21" value="7, 14, 21" />
+      </label>
+
+      <div class="row">
+        <label class="checkbox">
+          <input type="checkbox" name="startsLocked" />
+          <span>Начать как “заблокировано” (разблокируется после 7 активных дней)</span>
+        </label>
+      </div>
+
+      <div class="dialog-actions">
+        <button class="btn" value="save">Сохранить</button>
+        <button class="btn btn-ghost" value="cancel">Отмена</button>
+      </div>
+
+      <input type="hidden" name="id" />
+    </form>
+  </dialog>
+
+  <dialog class="dialog" id="dlg-confirm">
+    <form method="dialog" class="dialog-card">
+      <div class="dialog-head">
+        <div class="dialog-title" id="dlg-confirm-title">Подтверждение</div>
+        <button class="iconbtn" value="cancel" aria-label="Закрыть">✕</button>
+      </div>
+      <p class="muted" id="dlg-confirm-text">—</p>
+      <div class="dialog-actions">
+        <button class="btn danger" id="dlg-confirm-yes" value="yes">Да</button>
+        <button class="btn btn-ghost" value="cancel">Отмена</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="./bundle.js"></script>
+</body>
+</html>
